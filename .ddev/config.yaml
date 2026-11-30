@@ -1,0 +1,26 @@
+name: test-phoenix
+type: php
+docroot: public
+php_version: "8.3"
+webserver_type: nginx-fpm
+database:
+  type: mysql
+  version: "8.0"
+nodejs_version: "20"
+composer_version: "2"
+disable_settings_management: true
+webimage_extra_packages:
+  - php${DDEV_PHP_VERSION}-psr
+  - php${DDEV_PHP_VERSION}-phalcon5
+web_environment:
+  - API_TOKEN=dev-secret-token
+  - DB_HOST=db
+  - DB_PORT=3306
+  - DB_NAME=db
+  - DB_USER=db
+  - DB_PASS=db
+web_extra_exposed_ports:
+  - name: browser-sync
+    container_port: 3000
+    http_port: 3001
+    https_port: 3000

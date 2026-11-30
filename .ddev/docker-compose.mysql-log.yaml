@@ -1,0 +1,5 @@
+# Mount project logs/ into db so MySQL general_log can write there.
+services:
+  db:
+    volumes:
+      - "../logs:/mnt/ddev-project-logs:rw"

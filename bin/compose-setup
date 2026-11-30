@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT"
+
+if ! command -v docker >/dev/null 2>&1; then
+  echo "docker is required" >&2
+  exit 1
+fi
+
+echo "Starting Docker Compose"
+docker compose up -d --build --wait
+
+echo "Importing database/initial.sql"
+docker compose exec -T mysql \
+  mysql --user=root --password=root --database=db \
+  < database/initial.sql
+
+echo "Installing Composer"
+docker run --rm \
+  --user "$(id -u):$(id -g)" \
+  -e COMPOSER_HOME=/tmp/composer \
+  -v "$ROOT":/app \
+  -w /app \
+  composer:2 \
+  install --no-interaction --no-dev --prefer-dist
+
+echo "Building frontend"
+docker run --rm \
+  --user "$(id -u):$(id -g)" \
+  -e HOME=/tmp \
+  -v "$ROOT":/app \
+  -w /app/frontend \
+  node:22-bookworm \
+  bash -lc "npm install && npm run build"
+
+echo "Ready: http://localhost:8080"
+echo "Adminer: http://localhost:8081  (username: db, password: db, database: db)"

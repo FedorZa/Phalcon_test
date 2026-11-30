@@ -1,0 +1,480 @@
+name: ddev-test-phoenix
+services:
+  adminer:
+    container_name: ddev-test-phoenix-adminer
+    configs:
+      - source: ddev-passwordless-login.php
+        target: /var/www/html/plugins/ddev-passwordless-login.php
+        mode: "0444"
+      - source: entrypoint.sh
+        target: /usr/local/bin/entrypoint.sh
+        mode: "0755"
+    environment:
+      ADMINER_DEFAULT_DB: db
+      ADMINER_DEFAULT_DRIVER: mysql
+      ADMINER_DEFAULT_PASSWORD: db
+      ADMINER_DEFAULT_SERVER: db
+      ADMINER_DEFAULT_USERNAME: db
+      ADMINER_DESIGN: ""
+      ADMINER_PLUGINS: tables-filter
+      API_TOKEN: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5ceyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c
+      DB_HOST: db
+      DB_NAME: db
+      DB_PASS: db
+      DB_PORT: "3306"
+      DB_USER: db
+      DDEV_GID: "1000"
+      DDEV_UID: "1000"
+      HOST_DOCKER_INTERNAL_IP: 10.10.0.1
+      HTTP_EXPOSE: 9100:8080
+      HTTPS_EXPOSE: 9101:8080
+      VIRTUAL_HOST: test-phoenix.ddev.site
+    extra_hosts:
+      - host.docker.internal=host-gateway
+    hostname: test-phoenix-adminer
+    image: adminer:6-standalone
+    labels:
+      com.ddev.app-type: php
+      com.ddev.approot: /home/fedor/Documents/Learning/TEST_Phoenix
+      com.ddev.platform: ddev
+      com.ddev.site-name: test-phoenix
+      com.ddev.webtag: b842b83815
+    networks:
+      ddev_default: null
+      default: null
+    user: root
+    volumes:
+      - type: bind
+        source: /home/fedor/Documents/Learning/TEST_Phoenix/.ddev
+        target: /mnt/ddev_config
+        bind: {}
+      - type: bind
+        source: /home/fedor/Documents/Learning/TEST_Phoenix
+        target: /mnt/ddev_app
+        bind: {}
+      - type: volume
+        source: ddev-global-cache
+        target: /mnt/ddev-global-cache
+        volume: {}
+  db:
+    restart: "no"
+    container_name: ddev-test-phoenix-db
+    cap_add:
+      - SYS_NICE
+    command: []
+    environment:
+      API_TOKEN: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5ceyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c
+      COLUMNS: "342"
+      DB_HOST: db
+      DB_NAME: db
+      DB_PASS: db
+      DB_PORT: "3306"
+      DB_USER: db
+      DDEV_DATABASE: mysql:8.0
+      DDEV_DATABASE_FAMILY: mysql
+      DDEV_GID: "1000"
+      DDEV_GOARCH: amd64
+      DDEV_GOOS: linux
+      DDEV_HOSTNAME: test-phoenix.ddev.site
+      DDEV_PHP_VERSION: "8.3"
+      DDEV_PRIMARY_URL: https://test-phoenix.ddev.site
+      DDEV_PRIMARY_URL_PORT: "443"
+      DDEV_PRIMARY_URL_WITHOUT_PORT: https://test-phoenix.ddev.site
+      DDEV_PROJECT: test-phoenix
+      DDEV_PROJECT_TYPE: php
+      DDEV_ROUTER_HTTP_PORT: "80"
+      DDEV_ROUTER_HTTPS_PORT: "443"
+      DDEV_SCHEME: https
+      DDEV_SITENAME: test-phoenix
+      DDEV_TLD: ddev.site
+      DDEV_UID: "1000"
+      DDEV_USER: fedor
+      DDEV_VERSION: v1.25.6
+      DOCKER_IP: 127.0.0.1
+      HISTFILE: /mnt/ddev-project-cache/history/bash_history
+      HOST_DOCKER_INTERNAL_IP: 10.10.0.1
+      IS_DDEV_PROJECT: "true"
+      LINES: "63"
+      MYSQL_HISTFILE: /mnt/ddev-project-cache/history/mysql_history
+      PGDATABASE: db
+      PGHOST: 127.0.0.1
+      PGPASSWORD: db
+      PGUSER: db
+      POSTGRES_DB: db
+      POSTGRES_PASSWORD: db
+      POSTGRES_USER: db
+      PSQL_HISTORY: /mnt/ddev-project-cache/history/psql_history
+      TZ: Asia/Omsk
+      USER: fedor
+    extra_hosts:
+      - host.docker.internal=host-gateway
+    hostname: test-phoenix-db
+    image: ddev/ddev-dbserver-mysql-8.0:v1.25.6-test-phoenix-built
+    labels:
+      com.ddev.app-type: php
+      com.ddev.approot: /home/fedor/Documents/Learning/TEST_Phoenix
+      com.ddev.platform: ddev
+      com.ddev.site-name: test-phoenix
+      com.ddev.webtag: b842b83815
+    networks:
+      ddev_default: null
+      default: null
+    stop_grace_period: 1m0s
+    user: 1000:1000
+    volumes:
+      - type: volume
+        source: database
+        target: /var/lib/mysql
+        volume:
+          nocopy: true
+      - type: bind
+        source: /home/fedor/Documents/Learning/TEST_Phoenix/.ddev
+        target: /mnt/ddev_config
+        bind: {}
+      - type: bind
+        source: /home/fedor/Documents/Learning/TEST_Phoenix/.ddev/db_snapshots
+        target: /mnt/snapshots
+        bind: {}
+      - type: volume
+        source: db-cache
+        target: /mnt/ddev-project-cache
+        volume: {}
+      - type: bind
+        source: /home/fedor/Documents/Learning/TEST_Phoenix/logs
+        target: /mnt/ddev-project-logs
+        bind: {}
+    working_dir: /home/fedor
+    build:
+      context: /home/fedor/Documents/Learning/TEST_Phoenix/.ddev/.dbimageBuild
+      dockerfile: Dockerfile
+      args:
+        BASE_IMAGE: ddev/ddev-dbserver-mysql-8.0:v1.25.6
+        gid: "1000"
+        uid: "1000"
+        username: fedor
+      labels:
+        com.ddev.app-type: php
+        com.ddev.approot: /home/fedor/Documents/Learning/TEST_Phoenix
+        com.ddev.platform: ddev
+        com.ddev.site-name: test-phoenix
+        com.ddev.webtag: b842b83815
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - /healthcheck.sh
+      timeout: 1m10s
+      interval: 1s
+      retries: 70
+      start_period: 2m0s
+      start_interval: 1s
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 3306
+        published: "21108"
+        protocol: tcp
+  web:
+    restart: "no"
+    container_name: ddev-test-phoenix-web
+    cap_add:
+      - SYS_PTRACE
+    command:
+      - /pre-start.sh
+    environment:
+      API_TOKEN: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5ceyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c
+      CI: null
+      COLUMNS: "342"
+      COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
+      COREPACK_HOME: /mnt/ddev-project-cache/corepack
+      DB_HOST: db
+      DB_NAME: db
+      DB_PASS: db
+      DB_PORT: "3306"
+      DB_USER: db
+      DDEV_APPROOT: /var/www/html
+      DDEV_COMPOSER_ROOT: /var/www/html
+      DDEV_DATABASE: mysql:8.0
+      DDEV_DATABASE_FAMILY: mysql
+      DDEV_DOCROOT: public
+      DDEV_FILES_DIR: ""
+      DDEV_FILES_DIRS: ""
+      DDEV_GID: "1000"
+      DDEV_GOARCH: amd64
+      DDEV_GOOS: linux
+      DDEV_HOSTNAME: test-phoenix.ddev.site
+      DDEV_MUTAGEN_ENABLED: "false"
+      DDEV_PHP_VERSION: "8.3"
+      DDEV_PRIMARY_URL: https://test-phoenix.ddev.site
+      DDEV_PRIMARY_URL_PORT: "443"
+      DDEV_PRIMARY_URL_WITHOUT_PORT: https://test-phoenix.ddev.site
+      DDEV_PROJECT: test-phoenix
+      DDEV_PROJECT_TYPE: php
+      DDEV_ROUTER_HTTP_PORT: "80"
+      DDEV_ROUTER_HTTPS_PORT: "443"
+      DDEV_SCHEME: https
+      DDEV_SITENAME: test-phoenix
+      DDEV_TLD: ddev.site
+      DDEV_UID: "1000"
+      DDEV_USER: fedor
+      DDEV_VERSION: v1.25.6
+      DDEV_WEB_ENTRYPOINT: /mnt/ddev_config/web-entrypoint.d
+      DDEV_WEBSERVER_TYPE: nginx-fpm
+      DDEV_XDEBUG_ENABLED: "false"
+      DDEV_XHPROF_MODE: xhgui
+      DEPLOY_NAME: local
+      DOCKER_IP: 127.0.0.1
+      DOCROOT: public
+      HOST_DOCKER_INTERNAL_IP: 10.10.0.1
+      HTTP_EXPOSE: 80:80,8025:8025,3001:3000
+      HTTPS_EXPOSE: 443:80,8026:8025,3000:3000
+      IS_DDEV_PROJECT: "true"
+      LINES: "63"
+      MYSQL_HISTFILE: /mnt/ddev-project-cache/history/mysql_history
+      N_CACHE_PREFIX: /mnt/ddev-project-cache/n_prefix
+      N_PREFIX: /usr/local/n
+      NODE_EXTRA_CA_CERTS: /usr/local/lib/ddev/mkcert/rootCA.pem
+      NODE_REPL_HISTORY: /mnt/ddev-project-cache/history/node_repl_history
+      PGDATABASE: db
+      PGHOST: db
+      PGPASSWORD: db
+      PGUSER: db
+      PHP_IDE_CONFIG: serverName=test-phoenix.ddev.site
+      PSQL_HISTORY: /mnt/ddev-project-cache/history/psql_history
+      PYTHON_HISTORY: /mnt/ddev-project-cache/history/python_history
+      REDISCLI_HISTFILE: /mnt/ddev-project-cache/history/rediscli_history
+      SQLITE_HISTORY: /mnt/ddev-project-cache/history/sqlite_history
+      SSH_AUTH_SOCK: /home/.ssh-agent/socket
+      TZ: Asia/Omsk
+      USER: fedor
+      VIRTUAL_HOST: test-phoenix.ddev.site
+      npm_config_cache: /mnt/ddev-project-cache/npm
+    extra_hosts:
+      - host.docker.internal=host-gateway
+    group_add:
+      - "0"
+    hostname: test-phoenix-web
+    image: ddev/ddev-webserver:v1.25.6-test-phoenix-built
+    labels:
+      com.ddev.app-type: php
+      com.ddev.approot: /home/fedor/Documents/Learning/TEST_Phoenix
+      com.ddev.platform: ddev
+      com.ddev.site-name: test-phoenix
+      com.ddev.webtag: b842b83815
+    networks:
+      ddev_default: null
+      default: null
+    user: 1000:1000
+    volumes:
+      - type: bind
+        source: /home/fedor/Documents/Learning/TEST_Phoenix
+        target: /var/www/html
+        consistency: cached
+      - type: bind
+        source: /home/fedor/Documents/Learning/TEST_Phoenix/.ddev
+        target: /mnt/ddev_config
+        read_only: true
+        bind: {}
+      - type: volume
+        source: web-cache
+        target: /mnt/ddev-project-cache
+        volume: {}
+      - type: volume
+        source: ddev-ssh-agent_socket_dir
+        target: /home/.ssh-agent
+        volume: {}
+    working_dir: /var/www/html/
+    build:
+      context: /home/fedor/Documents/Learning/TEST_Phoenix/.ddev/.webimageBuild
+      dockerfile: Dockerfile
+      args:
+        BASE_IMAGE: ddev/ddev-webserver:v1.25.6
+        DDEV_DATABASE: mysql:8.0
+        DDEV_PHP_VERSION: "8.3"
+        gid: "1000"
+        uid: "1000"
+        username: fedor
+      labels:
+        com.ddev.app-type: php
+        com.ddev.approot: /home/fedor/Documents/Learning/TEST_Phoenix
+        com.ddev.platform: ddev
+        com.ddev.site-name: test-phoenix
+        com.ddev.webtag: b842b83815
+      secrets:
+        - source: github_token
+    expose:
+      - "3000"
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - /healthcheck.sh
+      timeout: 1m10s
+      interval: 1s
+      retries: 70
+      start_period: 2m0s
+      start_interval: 1s
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 80
+        published: "29402"
+        protocol: tcp
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 443
+        published: "22299"
+        protocol: tcp
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 3000
+        published: "26525"
+        protocol: tcp
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 8025
+        published: "26402"
+        protocol: tcp
+  xhgui:
+    profiles:
+      - xhgui
+    restart: "no"
+    container_name: ddev-test-phoenix-xhgui
+    environment:
+      API_TOKEN: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5ceyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c
+      DB_HOST: db
+      DB_NAME: db
+      DB_PASS: db
+      DB_PORT: "3306"
+      DB_USER: db
+      DDEV_DATABASE_FAMILY: mysql
+      HOST_DOCKER_INTERNAL_IP: 10.10.0.1
+      HTTP_EXPOSE: 8143:80
+      HTTPS_EXPOSE: 8142:80
+      TZ: Asia/Omsk
+      VIRTUAL_HOST: test-phoenix.ddev.site
+      XHGUI_PDO_PASS: db
+      XHGUI_PDO_USER: db
+      XHGUI_SAVE_HANDLER: pdo
+    extra_hosts:
+      - host.docker.internal=host-gateway
+    hostname: test-phoenix-xhgui
+    image: ddev/ddev-xhgui:v1.25.6
+    labels:
+      com.ddev.app-type: php
+      com.ddev.approot: /home/fedor/Documents/Learning/TEST_Phoenix
+      com.ddev.platform: ddev
+      com.ddev.site-name: test-phoenix
+      com.ddev.webtag: b842b83815
+    networks:
+      ddev_default: null
+      default: null
+    depends_on:
+      db:
+        condition: service_started
+        required: true
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - /healthcheck.sh
+      timeout: 1m10s
+      interval: 1s
+      retries: 70
+      start_period: 2m0s
+      start_interval: 1s
+    x-ddev:
+      describe-url-port: 'Launch: ddev xhgui'
+networks:
+  ddev_default:
+    name: ddev_default
+    external: true
+  default:
+    name: ddev-test-phoenix_default
+    labels:
+      com.ddev.app-type: php
+      com.ddev.approot: /home/fedor/Documents/Learning/TEST_Phoenix
+      com.ddev.platform: ddev
+      com.ddev.site-name: test-phoenix
+      com.ddev.webtag: b842b83815
+volumes:
+  database:
+    name: test-phoenix-mariadb
+    external: true
+  db-cache:
+    name: ddev-test-phoenix-db-cache
+    external: true
+  ddev-global-cache:
+    name: ddev-global-cache
+    external: true
+  ddev-ssh-agent_socket_dir:
+    name: ddev-ssh-agent_socket_dir
+    external: true
+  web-cache:
+    name: ddev-test-phoenix-web-cache
+    external: true
+secrets:
+  github_token:
+    name: ddev-test-phoenix_github_token
+    environment: DDEV_BUILD_GITHUB_TOKEN
+configs:
+  ddev-passwordless-login.php:
+    name: ddev-test-phoenix_ddev-passwordless-login.php
+    content: |
+      <?php
+      /**
+       * Adminer plugin for logging in with the DDEV credentials.
+       *
+       * Adminer connects only with a password from its session, so store it the
+       * same way its own login does and redirect to the authenticated URL.
+       */
+      class DDEVPasswordlessLogin extends Adminer\Plugin {
+        function __construct() {
+          if (count($$_GET)) {
+            return;
+          }
+          $$driver = ['mysql' => 'server', 'postgres' => 'pgsql'][$$_ENV['ADMINER_DEFAULT_DRIVER']] ?? $$_ENV['ADMINER_DEFAULT_DRIVER'];
+          $$server = $$_ENV['ADMINER_DEFAULT_SERVER'];
+          $$username = $$_ENV['ADMINER_DEFAULT_USERNAME'];
+          $$db = $$_ENV['ADMINER_DEFAULT_DB'];
+          Adminer\set_password($$driver, $$server, $$username, $$_ENV['ADMINER_DEFAULT_PASSWORD']);
+          Adminer\redirect(Adminer\auth_url($$driver, $$server, $$username, $$db));
+        }
+
+        function login($$login, $$password) {
+          // Adminer refuses a login without a password, SQLite has none.
+          if (Adminer\JUSH === 'sqlite') {
+            return true;
+          }
+        }
+      }
+  entrypoint.sh:
+    name: ddev-test-phoenix_entrypoint.sh
+    content: |
+      #!/bin/sh
+      set -e
+      # Serve as the host user, so that SQLite databases in the project keep its
+      # ownership. Only the uid and gid matter, the name is cosmetic.
+      if [ "$$(id -u)" = 0 ]; then
+        chown "$$DDEV_UID:$$DDEV_GID" plugins-enabled
+        grep -q '^ddev:' /etc/passwd || echo "ddev:x:$$DDEV_UID:$$DDEV_GID:::/bin/sh" >> /etc/passwd
+        exec su ddev -s /bin/sh -c 'exec "$$@"' -- sh "$$0" "$$@"
+      fi
+      if [ -n "$$ADMINER_DESIGN" ]; then
+        # Only create link on initial start, to ensure that explicit changes to
+        # adminer.css after the container was started once are preserved.
+        if [ ! -e .adminer-init ]; then
+          # See https://github.com/TimWolla/docker-adminer/pull/216
+          for css_file in adminer.css adminer-dark.css; do
+            if [ -f "designs/$$ADMINER_DESIGN/$$css_file" ]; then
+              ln -sf "designs/$$ADMINER_DESIGN/$$css_file" adminer.css
+              break
+            fi
+          done
+        fi
+      fi
+      number=1
+      # Always enable the login, ignoring a duplicate from an older config.
+      for PLUGIN in $$(printf '%s\n' ddev-passwordless-login $$ADMINER_PLUGINS | awk '!seen[$$0]++'); do
+        php plugin-loader.php "$$PLUGIN" > plugins-enabled/$$(printf "%03d" $$number)-$$PLUGIN.php
+        number=$$(($$number+1))
+      done
+      touch .adminer-init || true
+      exec "$$@"

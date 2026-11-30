@@ -1,0 +1,9 @@
+# DDEV-managed runtime files (safe to ignore locally)
+db_snapshots/
+*.example
+homeadditions/
+commands/
+providers/
+mutagen/
+config.*.yaml
+!config.yaml

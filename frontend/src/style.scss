@@ -1,0 +1,60 @@
+@import '@vueform/multiselect/themes/default.css';
+
+// Above Bootstrap modal (1055) when Multiselect uses append-to-body
+.multiselect-dropdown {
+  z-index: 2000;
+}
+
+body {
+  background-color: #f8f9fa;
+}
+
+.role-choice {
+  min-height: 12rem;
+}
+
+#app {
+  padding-bottom: 2rem;
+}
+
+th {
+
+  &.sortable {
+    &:after {
+      content: '';
+      display: inline-block;
+      width: 0.5rem;
+    }
+    &.asc:after {
+      content: '↑';
+    }
+
+
+    &.desc:after {
+      content: '↓';
+    }
+  }
+}
+
+@media (max-width: 767.98px) {
+  .table-responsive {
+    .table {
+      th:first-child,
+      td:first-child {
+        position: sticky;
+        left: 0;
+        z-index: 1;
+        background-color: #fff;
+      }
+
+      thead th:first-child {
+        z-index: 2;
+        background-color: var(--bs-table-bg, #f8f9fa);
+      }
+
+      thead.table-light th:first-child {
+        background-color: var(--bs-table-bg, #f8f9fa);
+      }
+    }
+  }
+}

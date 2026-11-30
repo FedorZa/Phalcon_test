@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT"
+
+if [[ ! -x vendor/bin/phpcbf ]]; then
+  echo "Run: composer install (or ddev composer install)" >&2
+  exit 1
+fi
+
+if (($# > 0)); then
+  vendor/bin/phpcbf --standard=phpcs.xml.dist "$@"
+else
+  vendor/bin/phpcbf
+fi

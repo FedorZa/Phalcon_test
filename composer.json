@@ -1,0 +1,22 @@
+{
+    "name": "fedorza/preset-booking",
+    "authors": [
+        {
+            "name": "Fedor",
+            "email": "fa-0@yandex.ru"
+        }
+    ],
+    "minimum-stability": "stable",
+    "require-dev": {
+        "phalcon/ide-stubs": "^5.0",
+        "squizlabs/php_codesniffer": "^3.13"
+    },
+    "scripts": {
+        "cs-check": "phpcs",
+        "cs-fix": "phpcbf"
+    },
+    "scripts-descriptions": {
+        "cs-check": "Validate PHP against PSR-12 (phpcs.xml.dist)",
+        "cs-fix": "Auto-fix PSR-12 violations where possible (phpcbf)"
+    }
+}

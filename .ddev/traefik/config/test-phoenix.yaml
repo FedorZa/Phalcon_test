@@ -1,0 +1,148 @@
+#ddev-generated
+# If you remove the ddev-generated line above you
+# are responsible for maintaining this file. DDEV will not then
+# update it, for example if you add `additional_hostnames`, etc.
+
+http:
+  routers:
+    test-phoenix-adminer-8080-http:
+      entrypoints:
+        - http-9100
+      rule: HostRegexp(`^test-phoenix\.ddev\.site$`)
+      
+      service: "test-phoenix-adminer-8080"
+      tls: false
+      # middlewares:
+      #   - "test-phoenix-redirectHttps"
+    test-phoenix-web-80-http:
+      entrypoints:
+        - http-80
+      rule: HostRegexp(`^test-phoenix\.ddev\.site$`)
+      
+      service: "test-phoenix-web-80"
+      tls: false
+      # middlewares:
+      #   - "test-phoenix-redirectHttps"
+    test-phoenix-web-8025-http:
+      entrypoints:
+        - http-8025
+      rule: HostRegexp(`^test-phoenix\.ddev\.site$`)
+      
+      service: "test-phoenix-web-8025"
+      tls: false
+      # middlewares:
+      #   - "test-phoenix-redirectHttps"
+    test-phoenix-web-3000-http:
+      entrypoints:
+        - http-3001
+      rule: HostRegexp(`^test-phoenix\.ddev\.site$`)
+      
+      service: "test-phoenix-web-3000"
+      tls: false
+      # middlewares:
+      #   - "test-phoenix-redirectHttps"
+    test-phoenix-xhgui-80-http:
+      entrypoints:
+        - http-8143
+      rule: HostRegexp(`^test-phoenix\.ddev\.site$`)
+      
+      service: "test-phoenix-xhgui-80"
+      tls: false
+      # middlewares:
+      #   - "test-phoenix-redirectHttps"
+    
+    
+    test-phoenix-adminer-8080-https:
+      entrypoints:
+        - http-9101
+      rule: HostRegexp(`^test-phoenix\.ddev\.site$`)
+      
+      service: "test-phoenix-adminer-8080"
+      
+      tls: true
+      
+    
+    
+    
+    test-phoenix-web-80-https:
+      entrypoints:
+        - http-443
+      rule: HostRegexp(`^test-phoenix\.ddev\.site$`)
+      
+      service: "test-phoenix-web-80"
+      
+      tls: true
+      
+    test-phoenix-web-8025-https:
+      entrypoints:
+        - http-8026
+      rule: HostRegexp(`^test-phoenix\.ddev\.site$`)
+      
+      service: "test-phoenix-web-8025"
+      
+      tls: true
+      
+    test-phoenix-web-3000-https:
+      entrypoints:
+        - http-3000
+      rule: HostRegexp(`^test-phoenix\.ddev\.site$`)
+      
+      service: "test-phoenix-web-3000"
+      
+      tls: true
+      
+    
+    test-phoenix-xhgui-80-https:
+      entrypoints:
+        - http-8142
+      rule: HostRegexp(`^test-phoenix\.ddev\.site$`)
+      
+      service: "test-phoenix-xhgui-80"
+      
+      tls: true
+      
+    
+
+  middlewares:
+    test-phoenix-redirectHttps:
+      redirectScheme:
+        scheme: https
+        permanent: true
+
+  services:
+    test-phoenix-adminer-8080:
+      loadbalancer:
+        servers:
+          - url: http://ddev-test-phoenix-adminer:8080
+        
+    
+    test-phoenix-web-80:
+      loadbalancer:
+        servers:
+          - url: http://ddev-test-phoenix-web:80
+        
+    test-phoenix-web-8025:
+      loadbalancer:
+        servers:
+          - url: http://ddev-test-phoenix-web:8025
+        
+    test-phoenix-web-3000:
+      loadbalancer:
+        servers:
+          - url: http://ddev-test-phoenix-web:3000
+        
+    
+    
+    
+    test-phoenix-xhgui-80:
+      loadbalancer:
+        servers:
+          - url: http://ddev-test-phoenix-xhgui:80
+        
+    
+    
+
+tls:
+  certificates:
+    - certFile: /mnt/ddev-global-cache/traefik/certs/test-phoenix.crt
+      keyFile: /mnt/ddev-global-cache/traefik/certs/test-phoenix.key

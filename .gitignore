@@ -1,0 +1,12 @@
+.env
+vendor/
+node_modules/
+frontend/node_modules/
+public/build/
+storage/cache/volt/
+*.log
+logs/*
+!logs/.gitkeep
+.idea/
+.vscode/
+.DS_Store
